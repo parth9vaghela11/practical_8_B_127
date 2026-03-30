@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSK Pattern Generator</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f7c600, #0057b8);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #002147;
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* MAIN LAYOUT */
+        .main {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* LEFT PANEL */
+        .input-box {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            width: 280px;
+            backdrop-filter: blur(10px);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #002147;
+            color: #ffd700;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #000;
+        }
+
+        /* RIGHT PANEL */
+        .output-box {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 15px;
+            width: 350px;
+            color: #ffd700;
+        }
+
+        h3 {
+            margin-top: 10px;
+            color: #fff;
+            border-bottom: 1px solid #ffd700;
+            padding-bottom: 5px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">💛  Pattern Generator 💙</div>
+
+<div class="main">
+
+    <!-- LEFT INPUT -->
+    <div class="input-box">
+        <input type="text" id="symbol" placeholder="Enter Symbol">
+        <input type="number" id="rows" placeholder="Enter Rows">
+
+        <button onclick="generate()">Generate</button>
+    </div>
+
+    <!-- RIGHT OUTPUT -->
+    <div class="output-box">
+        <h3>Right Half Pyramid</h3>
+        <pre id="pyramid1"></pre>
+
+        <h3>Full Pyramid</h3>
+        <pre id="pyramid2"></pre>
+
+        <h3>Even Numbers</h3>
+        <pre id="numbers"></pre>
+    </div>
+
+</div>
+
+<script>
+function generate() {
+    let symbol = document.getElementById("symbol").value;
+    let rows = parseInt(document.getElementById("rows").value);
+
+    if (!symbol || !rows) {
+        alert("Enter both values!");
+        return;
+    }
+
+    let p1 = "";
+    let p2 = "";
+    let num = "";
+
+    // Right Half Pyramid
+    for (let i = 1; i <= rows; i++) {
+        p1 += (symbol + " ").repeat(i) + "\n";
+    }
+
+    // Full Pyramid
+    for (let i = rows; i >= 1; i--) {
+        p2 += " ".repeat(rows - i) + (symbol + " ").repeat(i) + "\n";
+    }
+
+    // Even Numbers
+    let even = [];
+    for (let i = 1; i <= 100; i++) {
+        if (i % 2 === 0) even.push(i);
+    }
+
+    num += even.join(", ");
+    num += "\n\nMin: " + Math.min(...even);
+    num += "\nMax: " + Math.max(...even);
+    num += "\nSum: " + even.reduce((a,b)=>a+b,0);
+
+    document.getElementById("pyramid1").textContent = p1;
+    document.getElementById("pyramid2").textContent = p2;
+    document.getElementById("numbers").textContent = num;
+}
+</script>
+
+</body>
+</html>
